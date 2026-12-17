@@ -1,43 +1,39 @@
-# ChessAcademy — 專案結構說明
+# ChessAcademy
+
+給朋友的繁體中文西洋棋入門網站，只靠 GitHub Pages 運作，不需要後端。設計文件在 `docs/designs/chessacademy-v1-lessons.md`。
+
+> 目前在重構中（M0 清理階段）。課程頁和首頁會在 M1 換成新版本，本文件屆時會改寫。
 
 ## 目錄結構
 
 ```
 src/
 ├── data/
-│   ├── tutorials.js        # 教學課程內容（純資料，無 React）
-│   └── tactics.js          # 預設戰術 & 難度等級選項
-│
-├── hooks/
-│   └── useTactics.js       # localStorage 讀寫邏輯
-│
+│   └── tutorials.js        # 舊版教學課程資料（M1 改成 src/lessons/*.json）
 ├── components/
-│   ├── PieceIcon.jsx        # 棋子圖片元件
-│   ├── ChessBoard.jsx       # 棋盤元件
-│   └── AddTacticModal.jsx   # 新增戰術彈窗
-│
+│   └── ChessBoard.jsx      # 棋盤元件（包裝 react-chessboard）
 ├── views/
-│   ├── HomeView.jsx         # 首頁
-│   ├── TutorialsView.jsx    # 基礎課程頁
-│   └── TacticsView.jsx      # 戰術收錄頁
-│
-└── App.jsx                  # 導覽列 + 路由（只管切換）
+│   ├── HomeView.jsx        # 首頁
+│   └── TutorialsView.jsx   # 基礎課程頁
+└── App.jsx                 # 導覽列 + 頁面切換
+scripts/
+└── validate-lessons.mjs    # 課程驗證（M0 是暫時版）
 ```
 
-## 常見維護任務
+## 常用指令
 
-### 新增教學課程
-→ 編輯 `src/data/tutorials.js`，在陣列末尾加入新物件。
+```
+npm run dev               # 本機開發
+npm run lint              # ESLint
+npm run validate:lessons  # 驗證課程資料
+npm test                  # Vitest
+npm run build             # 產生 dist/
+```
 
-### 新增難度等級
-→ 編輯 `src/data/tactics.js`，在 `DIFFICULTY_LEVELS` 陣列加入新字串。
-→ 同時在 `TacticsView.jsx` 的 `DIFFICULTY_STYLE` 加入對應樣式。
+推到 main 時，GitHub Actions 依序執行 lint、課程驗證、測試、build，全部通過才部署到 GitHub Pages；pull request 只檢查、不部署。
 
-### 修改棋盤樣式
-→ 只需編輯 `src/components/ChessBoard.jsx`。
+## 棋子圖像
 
-### 修改新增戰術表單
-→ 只需編輯 `src/components/AddTacticModal.jsx`。
+棋子使用 react-chessboard 內建的 Cburnett 棋子，作者 Colin M.L. Burnett，取自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces)。
 
-### 將 localStorage 換成後端 API
-→ 只需修改 `src/hooks/useTactics.js`，其他檔案不用動。
+授權條款：**待確認**（設計文件 Open Questions，M0 合併前由作者到 Wikimedia 確認後填寫）。

@@ -1,4 +1,4 @@
-import { GraduationCap, Lightbulb, Trophy } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { ChessBoard } from '../components/ChessBoard';
 import { TUTORIAL_CATEGORIES } from '../data/tutorials';
 
@@ -9,8 +9,6 @@ import { TUTORIAL_CATEGORIES } from '../data/tutorials';
 
 const FEATURES = [
   { icon: <GraduationCap />, title: '系統化課程', text: '從棋盤擺放到複雜的規則，循序漸進。' },
-  { icon: <Lightbulb />,    title: '戰術收錄',   text: '看到精彩的殘局？立即記錄下來進行分析。' },
-  { icon: <Trophy />,       title: '實戰演練',   text: '互動式棋盤讓您隨時模擬各種走法。' },
 ];
 
 export const HomeView = ({ setView }) => (
@@ -31,9 +29,6 @@ export const HomeView = ({ setView }) => (
           <button onClick={() => setView('tutorials')} className="bg-emerald-600 text-white px-8 py-4 rounded-2xl font-black shadow-xl shadow-emerald-200 hover:bg-emerald-700 transition transform hover:-translate-y-1">
             開始學習
           </button>
-          <button onClick={() => setView('tactics')} className="bg-white text-slate-900 border-2 border-slate-200 px-8 py-4 rounded-2xl font-black hover:bg-slate-50 transition transform hover:-translate-y-1">
-            我的戰術
-          </button>
         </div>
       </div>
 
@@ -45,7 +40,7 @@ export const HomeView = ({ setView }) => (
       </div>
     </div>
 
-    <div className="grid md:grid-cols-3 gap-8 mt-24">
+    <div className="grid gap-8 mt-24 max-w-md">
       {FEATURES.map((f, i) => (
         <div key={i} className="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-xl transition shadow-sm">
           <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6">
