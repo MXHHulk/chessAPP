@@ -1,0 +1,64 @@
+import { useState } from 'react'
+import { getLesson, nextLesson } from '../../lessons/index.js'
+import { navigate } from '../../router.js'
+import { ChessBoard } from '../../components/ChessBoard.jsx'
+import { BoardLayout, Button } from './BoardLayout.jsx'
+import { DemoPhase } from './DemoPhase.jsx'
+import { MessagePanel } from './MessagePanel.jsx'
+import { PracticePhase } from './PracticePhase.jsx'
+
+export function LessonPage({ id }) {
+  const lesson = getLesson(id)
+  if (!lesson) {
+    return (
+      <div className="flex flex-col items-start gap-4">
+        <p>找不到這一課。</p>
+        <Button onClick={() => navigate('/')}>回首頁</Button>
+      </div>
+    )
+  }
+  // key 讓換課時重設所有狀態
+  return <Lesson key={lesson.id} lesson={lesson} />
+}
+
+function Lesson({ lesson }) {
+  const [phase, setPhase] = useState('intro')
+  const next = nextLesson(lesson.id)
+
+  let body
+  if (phase === 'intro') {
+    body = (
+      <BoardLayout
+        top={<MessagePanel messages={lesson.intro.map((text) => ({ tone: 'info', text }))} />}
+        board={<ChessBoard fen={lesson.fen} orientation={lesson.playerColor} />}
+        bottom={<Button onClick={() => setPhase('demo')}>開始示範</Button>}
+      />
+    )
+  } else if (phase === 'demo') {
+    body = <DemoPhase lesson={lesson} onDone={() => setPhase(lesson.demoOnly ? 'complete' : 'practice')} />
+  } else if (phase === 'practice') {
+    body = <PracticePhase lesson={lesson} onComplete={() => setPhase('complete')} />
+  } else {
+    body = (
+      <div className="flex flex-col items-start gap-4 bg-white border border-emerald-300 rounded-2xl p-6">
+        <p className="text-xl font-bold text-emerald-800">完成「{lesson.shortTitle}」！</p>
+        <div className="flex flex-wrap gap-2">
+          {next ? (
+            <Button onClick={() => navigate(`/lesson/${next.id}`)}>下一課：{next.shortTitle}</Button>
+          ) : (
+            <Button onClick={() => navigate('/')}>回首頁</Button>
+          )}
+          <Button variant="secondary" onClick={() => setPhase('intro')}>再上一次</Button>
+          {next && <Button variant="secondary" onClick={() => navigate('/')}>回首頁</Button>}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h1 className="text-2xl font-black text-slate-900">{lesson.title}</h1>
+      {body}
+    </div>
+  )
+}

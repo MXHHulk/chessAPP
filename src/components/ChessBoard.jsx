@@ -1,25 +1,34 @@
-import { Chessboard } from 'react-chessboard';
+import { Chessboard } from 'react-chessboard'
 
-// ============================================================
-// ChessBoard.jsx
-// 封裝 react-chessboard，提供統一的棋盤外觀。
-// props:
-//   fen        - FEN 字串表示的棋盤狀態
-//   readOnly   - 是否為唯讀模式 (不允許移動棋子)
-//   onDrop     - 移動棋子成功的回調處理 (若有提供)
-// ============================================================
-
-export const ChessBoard = ({ fen, readOnly = false, onDrop, ...props }) => {
+// react-chessboard 4.7.3 的包裝：只用點擊，不能拖曳。
+export function ChessBoard({
+  fen,
+  orientation = 'w',
+  width,
+  onSquareClick,
+  squareStyles,
+  arrows,
+  animationMs = 300,
+  promotionToSquare = null,
+  onPromotionSelect,
+}) {
   return (
-    <div className="w-full aspect-square border-[10px] border-emerald-950 rounded-lg overflow-hidden shadow-2xl relative bg-[#739552]">
-      <Chessboard 
-        position={fen}
-        arePiecesDraggable={!readOnly}
-        onPieceDrop={onDrop}
-        customDarkSquareStyle={{ backgroundColor: '#739552' }}
-        customLightSquareStyle={{ backgroundColor: '#ebecd0' }}
-        {...props}
-      />
-    </div>
-  );
-};
+    <Chessboard
+      position={fen}
+      boardOrientation={orientation === 'b' ? 'black' : 'white'}
+      {...(width ? { boardWidth: width } : {})}
+      arePiecesDraggable={false}
+      onSquareClick={onSquareClick}
+      customSquareStyles={squareStyles}
+      customArrows={arrows}
+      animationDuration={animationMs}
+      showPromotionDialog={promotionToSquare !== null}
+      promotionToSquare={promotionToSquare ?? undefined}
+      onPromotionPieceSelect={(piece) => {
+        // 一律回傳 false：回傳 true 時 4.7.3 在點擊模式會把棋子寫進內部局面卻不刪原格棋子。
+        onPromotionSelect?.(piece ? piece[1].toLowerCase() : null)
+        return false
+      }}
+    />
+  )
+}
