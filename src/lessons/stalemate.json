@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "stalemate",
+  "unit": "rules",
+  "order": 11,
+  "title": "逼和：小心把贏棋走成和棋",
+  "shortTitle": "逼和",
+  "intro": [
+    "輪到一方走棋時，他的國王沒有被將軍，卻沒有任何合法的走法，叫做「逼和」。逼和算和棋。",
+    "子力占優勢的一方要特別小心：一不注意，就會把贏棋走成和棋。"
+  ],
+  "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "白方多一個皇后，明顯占優勢。"
+    },
+    {
+      "move": "c1c7",
+      "text": "如果皇后走到 c7：黑王沒有被將軍，但 a7、b7、b8 都被攻擊，黑方沒有任何合法走法，這是逼和！",
+      "arrows": [
+        [
+          "c7",
+          "b8"
+        ],
+        [
+          "c7",
+          "b7"
+        ],
+        [
+          "c7",
+          "a7"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "instruction": "找出將死黑王的一步，不要走成逼和。",
+    "movable": [
+      "c1"
+    ],
+    "restrictedText": "這一課只用皇后。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "c1c8",
+            "feedback": "將死！皇后在 c8 將軍，b8、a7、b7 也都被控制。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "c1c7",
+            "text": "這是逼和！黑王沒有被將軍，卻沒有任何合法走法，比賽變成和棋。"
+          }
+        ]
+      }
+    }
+  }
+}

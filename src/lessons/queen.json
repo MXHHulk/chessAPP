@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "id": "queen",
+  "unit": "rules",
+  "order": 6,
+  "title": "皇后：直、橫、斜都能走",
+  "shortTitle": "皇后",
+  "intro": [
+    "皇后結合了城堡和主教：可以沿著直線、橫線或斜線走任意格數。",
+    "皇后是威力最強的棋子，但一樣不能跳過其他棋子。"
+  ],
+  "fen": "k7/3p2p1/8/8/3Q2p1/8/8/7K w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "d4 皇后可以往八個方向走。",
+      "arrows": [
+        [
+          "d4",
+          "d8"
+        ],
+        [
+          "d4",
+          "d1"
+        ],
+        [
+          "d4",
+          "a4"
+        ],
+        [
+          "d4",
+          "h4"
+        ],
+        [
+          "d4",
+          "a7"
+        ],
+        [
+          "d4",
+          "a1"
+        ],
+        [
+          "d4",
+          "g1"
+        ],
+        [
+          "d4",
+          "h8"
+        ]
+      ]
+    },
+    {
+      "move": "d4a1",
+      "text": "皇后往左下斜走到 a1。"
+    }
+  ],
+  "practice": {
+    "instruction": "用皇后吃掉三個兵：直走、橫走、斜走都會用到，順序由你決定。",
+    "movable": [
+      "d4"
+    ],
+    "restrictedText": "這一課只用皇后。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "took-d7-g4": {
+        "accept": [
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g7"
+            },
+            "feedback": "吃掉 g7 兵！三個兵全部吃光了。",
+            "next": null
+          }
+        ],
+        "prompt": "繼續吃，剩下：g7。"
+      },
+      "took-d7-g7": {
+        "accept": [
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g4"
+            },
+            "feedback": "吃掉 g4 兵！三個兵全部吃光了。",
+            "next": null
+          }
+        ],
+        "prompt": "繼續吃，剩下：g4。"
+      },
+      "took-d7": {
+        "accept": [
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g4"
+            },
+            "feedback": "吃掉 g4 兵！",
+            "reply": "b8a8",
+            "next": "took-d7-g4"
+          },
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g7"
+            },
+            "feedback": "吃掉 g7 兵！",
+            "reply": "b8a8",
+            "next": "took-d7-g7"
+          }
+        ],
+        "prompt": "繼續吃，剩下：g4、g7。"
+      },
+      "took-g4-g7": {
+        "accept": [
+          {
+            "move": {
+              "piece": "Q",
+              "to": "d7"
+            },
+            "feedback": "吃掉 d7 兵！三個兵全部吃光了。",
+            "next": null
+          }
+        ],
+        "prompt": "繼續吃，剩下：d7。"
+      },
+      "took-g4": {
+        "accept": [
+          {
+            "move": {
+              "piece": "Q",
+              "to": "d7"
+            },
+            "feedback": "吃掉 d7 兵！",
+            "reply": "b8a8",
+            "next": "took-d7-g4"
+          },
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g7"
+            },
+            "feedback": "吃掉 g7 兵！",
+            "reply": "b8a8",
+            "next": "took-g4-g7"
+          }
+        ],
+        "prompt": "繼續吃，剩下：d7、g7。"
+      },
+      "took-g7": {
+        "accept": [
+          {
+            "move": {
+              "piece": "Q",
+              "to": "d7"
+            },
+            "feedback": "吃掉 d7 兵！",
+            "reply": "b8a8",
+            "next": "took-d7-g7"
+          },
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g4"
+            },
+            "feedback": "吃掉 g4 兵！",
+            "reply": "b8a8",
+            "next": "took-g4-g7"
+          }
+        ],
+        "prompt": "繼續吃，剩下：d7、g4。"
+      },
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "Q",
+              "to": "d7"
+            },
+            "feedback": "吃掉 d7 兵！",
+            "reply": "a8b8",
+            "next": "took-d7"
+          },
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g4"
+            },
+            "feedback": "吃掉 g4 兵！",
+            "reply": "a8b8",
+            "next": "took-g4"
+          },
+          {
+            "move": {
+              "piece": "Q",
+              "to": "g7"
+            },
+            "feedback": "吃掉 g7 兵！",
+            "reply": "a8b8",
+            "next": "took-g7"
+          }
+        ]
+      }
+    }
+  }
+}

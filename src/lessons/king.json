@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "king",
+  "unit": "rules",
+  "order": 3,
+  "title": "國王：一次走一格",
+  "shortTitle": "國王",
+  "intro": [
+    "國王是最重要的棋子：國王被將死，這盤棋就輸了。",
+    "國王可以往任何方向走，但一次只能走一格，而且不能走進被對手攻擊的格子。"
+  ],
+  "fen": "7k/8/8/8/r7/8/4K3/8 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "白王在 e2，可以往四周任何一格走。",
+      "arrows": [
+        [
+          "e2",
+          "d3"
+        ],
+        [
+          "e2",
+          "e3"
+        ],
+        [
+          "e2",
+          "f3"
+        ],
+        [
+          "e2",
+          "d2"
+        ],
+        [
+          "e2",
+          "f2"
+        ],
+        [
+          "e2",
+          "d1"
+        ],
+        [
+          "e2",
+          "e1"
+        ],
+        [
+          "e2",
+          "f1"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "黑城堡在 a4，整個第 4 排都被它攻擊。國王不能走進第 4 排。",
+      "arrows": [
+        [
+          "a4",
+          "h4"
+        ]
+      ]
+    },
+    {
+      "move": "e2e3",
+      "text": "國王往前走一格到 e3。"
+    }
+  ],
+  "practice": {
+    "instruction": "把白王往前走一格，走到第 3 排。",
+    "movable": [
+      "e2"
+    ],
+    "restrictedText": "這一課只練習國王。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "K",
+              "to": "d3"
+            },
+            "feedback": "往左前方走一格。",
+            "reply": "h8g8",
+            "next": "row3"
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "e3"
+            },
+            "feedback": "往前走一格。",
+            "reply": "h8g8",
+            "next": "row3"
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "f3"
+            },
+            "feedback": "往右前方走一格。",
+            "reply": "h8g8",
+            "next": "row3"
+          }
+        ]
+      },
+      "row3": {
+        "prompt": "第 4 排被黑城堡攻擊，國王走不進去。改成在第 3 排往旁邊走一格。",
+        "accept": [
+          {
+            "move": {
+              "piece": "K",
+              "to": "c3"
+            },
+            "feedback": "國王往旁邊走一格，完成！",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "d3"
+            },
+            "feedback": "國王往旁邊走一格，完成！",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "e3"
+            },
+            "feedback": "國王往旁邊走一格，完成！",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "f3"
+            },
+            "feedback": "國王往旁邊走一格，完成！",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "g3"
+            },
+            "feedback": "國王往旁邊走一格，完成！",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

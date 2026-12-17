@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "checkmate",
+  "unit": "rules",
+  "order": 10,
+  "title": "將死",
+  "shortTitle": "將死",
+  "intro": [
+    "將軍之後，如果對手用移動國王、擋住、吃掉三種方法都解除不了，就是「將死」。",
+    "把對手的國王將死，就贏得這盤棋。"
+  ],
+  "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "黑王被自己的三個兵擋住，不能往前走。",
+      "arrows": [
+        [
+          "g8",
+          "g7"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "白城堡如果走到第 8 排，就會將軍，而且黑方沒有任何方法解除。",
+      "arrows": [
+        [
+          "a1",
+          "a8"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "instruction": "走一步將死黑王。",
+    "movable": [
+      "a1"
+    ],
+    "restrictedText": "這一課只用城堡。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "a1a8",
+            "feedback": "將死！黑王被城堡將軍，前面又被自己的兵擋住，逃不掉。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "a1a7",
+            "text": "城堡在 a7 沒有將軍黑王。要走到黑王所在的第 8 排。"
+          }
+        ]
+      }
+    }
+  }
+}

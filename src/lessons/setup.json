@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "setup",
+  "unit": "rules",
+  "order": 2,
+  "title": "棋子名稱與開局擺放",
+  "shortTitle": "開局擺放",
+  "intro": [
+    "西洋棋有六種棋子：國王、皇后、城堡、主教、騎士、兵。白方和黑方各有 16 顆棋子。",
+    "這一課只看不練習：跟著示範認識每一種棋子在開局時站在哪裡。"
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "棋盤擺放時，每一方的右下角是白色格子。白方在下面，黑方在上面。"
+    },
+    {
+      "move": null,
+      "text": "城堡站在四個角落：a1、h1、a8、h8。"
+    },
+    {
+      "move": null,
+      "text": "騎士站在城堡旁邊：b1、g1。主教再往裡面一格：c1、f1。"
+    },
+    {
+      "move": null,
+      "text": "皇后站在和自己同顏色的格子：白皇后在白色的 d1，黑皇后在黑色的 d8。"
+    },
+    {
+      "move": null,
+      "text": "國王站在皇后旁邊：白王在 e1，黑王在 e8。"
+    },
+    {
+      "move": null,
+      "text": "第二排全部是兵：白兵在第 2 排，黑兵在第 7 排。"
+    },
+    {
+      "move": null,
+      "text": "擺好之後，由白方先走。下一課開始認識每一種棋子怎麼走。"
+    }
+  ],
+  "demoOnly": true
+}
