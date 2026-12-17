@@ -1,8 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// 假設你的 GitHub 儲存庫名稱是 chess-academy
+// GitHub repo 名稱是 chessAPP，GitHub Pages 的網址在 /chessAPP/ 底下
 export default defineConfig({
   plugins: [react()],
-  base: '/chessAPP/', 
+  base: '/chessAPP/',
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.js', 'scripts/**/*.test.mjs'],
+  },
 })

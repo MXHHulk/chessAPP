@@ -1,10 +1,7 @@
-import React, { useState } from 'react';
-import { BookOpen, Sword, Target } from 'lucide-react';
+import { useState } from 'react';
+import { BookOpen, Sword } from 'lucide-react';
 import { HomeView }      from './views/HomeView';
 import { TutorialsView } from './views/TutorialsView';
-import { TacticsView }   from './views/TacticsView';
-import { useTactics }    from './hooks/useTactics';
-import BattleView from './views/BattleView';
 
 // ============================================================
 // App.jsx
@@ -12,17 +9,12 @@ import BattleView from './views/BattleView';
 // 不含任何業務邏輯，修改頁面請前往 src/views/。
 // ============================================================
 
-// 👉 修改 1：將「人機對戰」直接加入你原本設計好的導覽列陣列中
-// 我這裡沿用了 Sword 圖標，你也可以依照喜好換成 Cpu 或 Gamepad2
 const NAV_ITEMS = [
   { id: 'tutorials', label: '基礎課程', icon: <BookOpen className="w-4 h-4" /> },
-  { id: 'tactics',   label: '戰術收錄', icon: <Target   className="w-4 h-4" /> },
-  { id: 'battle',    label: '人機對戰', icon: <Sword    className="w-4 h-4" /> }, 
 ];
 
 export default function App() {
   const [view, setView] = useState('home');
-  const { tactics } = useTactics();
 
   return (
     <div className="min-h-screen bg-stone-100 text-slate-800 font-sans selection:bg-emerald-200">
@@ -62,9 +54,6 @@ export default function App() {
       <main className="max-w-6xl mx-auto p-6 md:p-10">
         {view === 'home'      && <HomeView setView={setView} />}
         {view === 'tutorials' && <TutorialsView />}
-        {view === 'tactics'   && <TacticsView tactics={tactics} />}
-        {/* 👉 修改 3：加上當 view 狀態切換到 battle 時，渲染你的對戰畫面 */}
-        {view === 'battle'    && <BattleView />}
       </main>
 
       {/* 頁尾 */}
@@ -74,9 +63,19 @@ export default function App() {
             <Sword className="w-8 h-8 text-emerald-500" />
           </div>
           <p className="font-black text-white text-lg tracking-widest uppercase mb-2">ChessAcademy</p>
-          <p className="text-sm max-w-xs mx-auto leading-relaxed">您的專屬西洋棋學習夥伴。支援自定義圖標與戰術數據持久化存儲。</p>
+          <p className="text-sm max-w-xs mx-auto leading-relaxed">給朋友的繁體中文西洋棋入門課程。</p>
           <div className="mt-12 h-px bg-emerald-900 w-full max-w-md mx-auto" />
-          <p className="mt-8 text-[10px] font-black uppercase tracking-[0.2em]">Designed for Chess Enthusiasts</p>
+          <p className="mt-8 text-xs leading-relaxed">
+            棋子圖像：Colin M.L. Burnett（Cburnett），取自{' '}
+            <a
+              className="underline hover:text-white"
+              href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Wikimedia Commons
+            </a>
+          </p>
         </div>
       </footer>
     </div>
