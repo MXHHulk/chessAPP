@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "knight",
+  "unit": "rules",
+  "order": 7,
+  "title": "騎士：L 形跳躍",
+  "shortTitle": "騎士",
+  "intro": [
+    "騎士走「L 形」：先直走或橫走兩格，再轉 90 度走一格。",
+    "騎士是唯一可以跳過其他棋子的棋子。"
+  ],
+  "fen": "7k/8/8/8/4p3/8/PPP5/1N4K1 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "b1 騎士可以跳到 a3、c3 或 d2，旁邊的兵擋不住它。",
+      "arrows": [
+        [
+          "b1",
+          "a3"
+        ],
+        [
+          "b1",
+          "c3"
+        ],
+        [
+          "b1",
+          "d2"
+        ]
+      ]
+    },
+    {
+      "move": "b1c3",
+      "text": "騎士跳過 b2、c2 兵，落在 c3。"
+    }
+  ],
+  "practice": {
+    "instruction": "用騎士吃掉 e4 兵，需要跳兩步。",
+    "movable": [
+      "b1"
+    ],
+    "restrictedText": "這一課只用騎士。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "N",
+              "to": "c3"
+            },
+            "feedback": "跳到 c3，從這裡可以吃到 e4。",
+            "reply": "h8g8",
+            "next": "one"
+          },
+          {
+            "move": {
+              "piece": "N",
+              "to": "d2"
+            },
+            "feedback": "跳到 d2，從這裡也可以吃到 e4。",
+            "reply": "h8g8",
+            "next": "one"
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "b1a3",
+            "text": "a3 離 e4 更遠了，下一步吃不到。試試 c3 或 d2。"
+          }
+        ]
+      },
+      "one": {
+        "prompt": "現在跳過去吃掉 e4 兵。",
+        "accept": [
+          {
+            "move": {
+              "piece": "N",
+              "to": "e4"
+            },
+            "feedback": "吃掉 e4 兵！騎士兩步就到了。",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

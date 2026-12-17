@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "bishop",
+  "unit": "rules",
+  "order": 5,
+  "title": "主教：斜線",
+  "shortTitle": "主教",
+  "intro": [
+    "主教沿著斜線走任意格數，不能跳過其他棋子。",
+    "主教永遠停在同一種顏色的格子上：一開始在黑格的主教，永遠走不到白格。"
+  ],
+  "fen": "8/7k/1p2p3/8/3B4/8/5p2/K7 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "d4 主教可以往四個斜方向走。",
+      "arrows": [
+        [
+          "d4",
+          "a7"
+        ],
+        [
+          "d4",
+          "h8"
+        ],
+        [
+          "d4",
+          "a1"
+        ],
+        [
+          "d4",
+          "g1"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "e6 兵站在白格上，這隻黑格主教永遠吃不到它。"
+    }
+  ],
+  "practice": {
+    "instruction": "用主教吃掉站在黑格上的兩個兵。",
+    "movable": [
+      "d4"
+    ],
+    "restrictedText": "這一課只用主教。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "B",
+              "to": "b6"
+            },
+            "feedback": "往左上斜走，吃掉 b6 兵！",
+            "reply": "h7g8",
+            "next": "one"
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "f2"
+            },
+            "feedback": "往右下斜走，吃掉 f2 兵！",
+            "reply": "h7g8",
+            "next": "one"
+          }
+        ]
+      },
+      "one": {
+        "prompt": "沿著同一條斜線，吃掉另一個黑格上的兵。",
+        "accept": [
+          {
+            "move": {
+              "piece": "B",
+              "to": "f2"
+            },
+            "feedback": "兩個黑格上的兵都吃光了！e6 兵在白格上，主教碰不到它。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "b6"
+            },
+            "feedback": "兩個黑格上的兵都吃光了！e6 兵在白格上，主教碰不到它。",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

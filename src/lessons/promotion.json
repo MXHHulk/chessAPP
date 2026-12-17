@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "promotion",
+  "unit": "rules",
+  "order": 14,
+  "title": "升變",
+  "shortTitle": "升變",
+  "intro": [
+    "兵走到最後一排時，一定要「升變」成皇后、城堡、主教或騎士（不能變成國王或留在兵）。",
+    "大部分時候都會選皇后，但有時候選其他棋子更好。"
+  ],
+  "fen": "r6k/1P6/8/8/8/8/8/4K3 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "b7 兵只差一步就到第 8 排。",
+      "arrows": [
+        [
+          "b7",
+          "b8"
+        ]
+      ]
+    },
+    {
+      "move": "b7b8q",
+      "text": "兵走到 b8，升變成皇后。"
+    }
+  ],
+  "practice": {
+    "instruction": "讓 b7 兵走到第 8 排並選擇升變的棋子。可以直走到 b8，也可以斜吃 a8 城堡。",
+    "movable": [
+      "b7"
+    ],
+    "restrictedText": "這一課只用兵。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "P",
+              "to": "b8"
+            },
+            "feedback": "升變完成！兵走到底線，變成了你選的棋子。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "P",
+              "to": "a8"
+            },
+            "feedback": "斜吃 a8 城堡，同時升變！",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

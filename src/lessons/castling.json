@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "castling",
+  "unit": "rules",
+  "order": 12,
+  "title": "王車易位",
+  "shortTitle": "王車易位",
+  "intro": [
+    "王車易位是國王和城堡一起移動的特殊走法：國王往城堡的方向走兩格，城堡跳到國王的另一邊。",
+    "條件：國王和那個城堡都還沒走過；中間沒有棋子；國王沒有被將軍，也不能經過或停在被攻擊的格子。"
+  ],
+  "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "易位時要點國王，國王會往城堡的方向走兩格。",
+      "arrows": [
+        [
+          "e1",
+          "g1"
+        ],
+        [
+          "e1",
+          "c1"
+        ]
+      ]
+    },
+    {
+      "move": "e1g1",
+      "text": "短易位：國王走到 g1，h1 城堡跳到 f1。",
+      "arrows": [
+        [
+          "h1",
+          "f1"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "長易位則是國王走到 c1，a1 城堡跳到 d1。"
+    }
+  ],
+  "practice": {
+    "fen": "r3k2r/8/b7/8/8/8/8/R3K2R w KQkq - 0 1",
+    "instruction": "黑主教攻擊著 f1，國王不能經過那一格，所以現在不能短易位。完成長易位。",
+    "movable": [
+      "e1"
+    ],
+    "restrictedText": "易位要點國王，不是點城堡。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "e1c1",
+            "feedback": "長易位完成！國王到 c1，城堡到 d1。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "e1d1",
+            "text": "國王普通地走一格也合法，但國王一旦走過，就永遠不能再易位了。"
+          }
+        ]
+      }
+    }
+  }
+}
