@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "en-passant",
+  "unit": "rules",
+  "order": 13,
+  "title": "吃過路兵",
+  "shortTitle": "吃過路兵",
+  "intro": [
+    "對手的兵第一步走兩格、停在你的兵旁邊時，你可以把它當成只走了一格，斜著吃掉它。這叫「吃過路兵」。",
+    "吃過路兵只能在對手走兩格之後的下一步立刻進行，錯過就不能再吃了。"
+  ],
+  "fen": "k7/3p4/8/4P3/8/8/8/6K1 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": "g1h1",
+      "text": "白方先隨便走一步國王。"
+    },
+    {
+      "move": "d7d5",
+      "text": "黑兵第一步走兩格，停在 e5 白兵旁邊的 d5。"
+    },
+    {
+      "move": "e5d6",
+      "text": "白兵斜著吃到 d6，d5 的黑兵被吃掉了。",
+      "arrows": [
+        [
+          "e5",
+          "d6"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "instruction": "先走一步國王，等黑兵移動。",
+    "movable": [
+      "e5",
+      "g1"
+    ],
+    "restrictedText": "這顆棋子不能動。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "K",
+              "to": "f1"
+            },
+            "feedback": "國王走了一步，輪到黑方。",
+            "reply": "d7d5",
+            "next": "pawn-moved"
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "f2"
+            },
+            "feedback": "國王走了一步，輪到黑方。",
+            "reply": "d7d5",
+            "next": "pawn-moved"
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "g2"
+            },
+            "feedback": "國王走了一步，輪到黑方。",
+            "reply": "d7d5",
+            "next": "pawn-moved"
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "h1"
+            },
+            "feedback": "國王走了一步，輪到黑方。",
+            "reply": "d7d5",
+            "next": "pawn-moved"
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "h2"
+            },
+            "feedback": "國王走了一步，輪到黑方。",
+            "reply": "d7d5",
+            "next": "pawn-moved"
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "e5e6",
+            "text": "先別動兵，等黑兵走兩格。"
+          }
+        ]
+      },
+      "pawn-moved": {
+        "prompt": "黑兵走了兩格，停在 d5。現在立刻吃過路兵！",
+        "accept": [
+          {
+            "move": "e5d6",
+            "feedback": "吃過路兵成功！白兵斜走到 d6，吃掉了 d5 的黑兵。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "e5e6",
+            "text": "兵往前走了，錯過吃過路兵的機會。只有現在這一步可以吃。"
+          }
+        ]
+      }
+    }
+  }
+}

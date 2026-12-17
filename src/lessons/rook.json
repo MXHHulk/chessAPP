@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "rook",
+  "unit": "rules",
+  "order": 4,
+  "title": "城堡：直線與橫線",
+  "shortTitle": "城堡",
+  "intro": [
+    "城堡可以沿著直線或橫線走任意格數，但不能跳過其他棋子。",
+    "走到對手棋子所在的格子，就是把它吃掉。"
+  ],
+  "fen": "7k/p2p4/8/8/p2R4/8/8/7K w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "d4 城堡可以往上、下、左、右一直走，直到碰到其他棋子。",
+      "arrows": [
+        [
+          "d4",
+          "d7"
+        ],
+        [
+          "d4",
+          "d1"
+        ],
+        [
+          "d4",
+          "a4"
+        ],
+        [
+          "d4",
+          "h4"
+        ]
+      ]
+    },
+    {
+      "move": "d4h4",
+      "text": "城堡一次往右走了四格，到達 h4。"
+    }
+  ],
+  "practice": {
+    "instruction": "用城堡吃掉三個黑兵。城堡不能斜走，想一想先吃哪一個。",
+    "movable": [
+      "d4"
+    ],
+    "restrictedText": "這一課只用城堡。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "R",
+              "to": "d7"
+            },
+            "feedback": "往上直走，吃掉 d7 兵！",
+            "reply": "h8g8",
+            "next": "after-d7"
+          },
+          {
+            "move": {
+              "piece": "R",
+              "to": "a4"
+            },
+            "feedback": "往左橫走，吃掉 a4 兵！",
+            "reply": "h8g8",
+            "next": "after-a4"
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "d4d6",
+            "text": "城堡停在 d6，還沒吃到兵。可以一次走到 d7。"
+          }
+        ]
+      },
+      "after-d7": {
+        "prompt": "從 d7 往左橫走，可以吃到 a7 兵。",
+        "accept": [
+          {
+            "move": {
+              "piece": "R",
+              "to": "a7"
+            },
+            "feedback": "橫走吃掉 a7 兵！",
+            "reply": "g8h8",
+            "next": "last"
+          }
+        ]
+      },
+      "after-a4": {
+        "prompt": "從 a4 往上直走，可以吃到 a7 兵。",
+        "accept": [
+          {
+            "move": {
+              "piece": "R",
+              "to": "a7"
+            },
+            "feedback": "直走吃掉 a7 兵！",
+            "reply": "g8h8",
+            "next": "last"
+          }
+        ]
+      },
+      "last": {
+        "prompt": "吃掉最後一個兵。",
+        "accept": [
+          {
+            "move": {
+              "piece": "R",
+              "to": "a4"
+            },
+            "feedback": "三個兵全部吃光了！",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "R",
+              "to": "d7"
+            },
+            "feedback": "三個兵全部吃光了！",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

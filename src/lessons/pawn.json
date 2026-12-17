@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "pawn",
+  "unit": "rules",
+  "order": 8,
+  "title": "兵：往前走、斜著吃",
+  "shortTitle": "兵",
+  "intro": [
+    "兵只能往前走，一次一格；但每個兵的第一步可以選擇走兩格。",
+    "兵吃子的方式和走路不一樣：兵是斜前方一格吃子，正前方有棋子時就被擋住。"
+  ],
+  "fen": "8/7k/8/5p2/8/8/4P3/K7 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "e2 兵還沒走過，可以走一格到 e3，或走兩格到 e4。",
+      "arrows": [
+        [
+          "e2",
+          "e3"
+        ],
+        [
+          "e2",
+          "e4"
+        ]
+      ]
+    },
+    {
+      "move": "e2e4",
+      "text": "兵走兩格到 e4。現在它斜前方的 f5 有黑兵，可以吃掉它。",
+      "arrows": [
+        [
+          "e4",
+          "f5"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "instruction": "先讓 e2 兵走兩格。",
+    "movable": [
+      "e2"
+    ],
+    "restrictedText": "這一課只用兵。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "e2e4",
+            "feedback": "第一步走兩格，到達 e4。",
+            "reply": "h7g7",
+            "next": "on-e4"
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "e2e3",
+            "text": "走一格也是合法的，但這一課要練習第一步走兩格。"
+          }
+        ]
+      },
+      "on-e4": {
+        "prompt": "用兵斜著吃掉 f5 兵。",
+        "accept": [
+          {
+            "move": "e4f5",
+            "feedback": "斜著吃掉 f5 兵！",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "e4e5",
+            "text": "兵往前走不能吃子。f5 兵在斜前方，要斜著吃。"
+          }
+        ]
+      }
+    }
+  }
+}

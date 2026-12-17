@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "check",
+  "unit": "rules",
+  "order": 9,
+  "title": "將軍與解除將軍",
+  "shortTitle": "將軍",
+  "intro": [
+    "國王被對手的棋子攻擊，叫做「將軍」。被將軍時，下一步一定要解除，不能走其他棋。",
+    "解除將軍有三種方法：移動國王、擋在中間、吃掉攻擊的棋子。"
+  ],
+  "fen": "k7/8/8/4r3/2B5/5N2/8/4K3 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "黑城堡沿著 e 線攻擊白王：白方被將軍了。",
+      "arrows": [
+        [
+          "e5",
+          "e1"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "方法一：國王走到 d1、d2、f1 或 f2，離開 e 線。",
+      "arrows": [
+        [
+          "e1",
+          "d2"
+        ],
+        [
+          "e1",
+          "f2"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "方法二：主教走到 e2，擋在城堡和國王中間。",
+      "arrows": [
+        [
+          "c4",
+          "e2"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "方法三：騎士跳到 e5，吃掉攻擊國王的城堡。",
+      "arrows": [
+        [
+          "f3",
+          "e5"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "instruction": "白王被將軍了。選一種方法解除將軍；可以按「重來」試試其他方法。",
+    "movable": [],
+    "restrictedText": "這顆棋子不能動。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "f3e5",
+            "feedback": "吃掉攻擊的城堡！這通常是最好的方法。",
+            "next": null
+          },
+          {
+            "move": "c4e2",
+            "feedback": "主教擋在中間，城堡攻擊不到國王了。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "d1"
+            },
+            "feedback": "國王離開了被攻擊的直線，解除將軍。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "d2"
+            },
+            "feedback": "國王離開了被攻擊的直線，解除將軍。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "f1"
+            },
+            "feedback": "國王離開了被攻擊的直線，解除將軍。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "K",
+              "to": "f2"
+            },
+            "feedback": "國王離開了被攻擊的直線，解除將軍。",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}
