@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "hanging-pieces",
+  "unit": "mistakes",
+  "order": 2,
+  "title": "看出被攻擊的棋子",
+  "shortTitle": "被攻擊的棋子",
+  "intro": [
+    "新手最常輸棋的原因，不是不會將死，而是沒發現自己的棋子正被攻擊。",
+    "對手每走一步，先問自己：我有哪些棋子被攻擊？被攻擊的棋子有沒有保護？"
+  ],
+  "fen": "6k1/5ppp/8/1p6/2B3b1/5N2/5PPP/6K1 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "黑方有兩顆棋子在攻擊白棋：b5 兵攻擊 c4 主教，g4 主教攻擊 f3 騎士。",
+      "arrows": [
+        [
+          "b5",
+          "c4"
+        ],
+        [
+          "g4",
+          "f3"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "f3 騎士有 g2 兵保護：黑方如果吃掉騎士，你可以用兵吃回主教，雙方各少 3 分。",
+      "arrows": [
+        [
+          "g2",
+          "f3"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "c4 主教卻沒有任何棋子保護。被攻擊又沒有保護的棋子，要馬上處理，不然就會被白白吃掉。"
+    }
+  ],
+  "practice": {
+    "instruction": "把被攻擊又沒有保護的棋子移到安全的格子。",
+    "movable": [],
+    "restrictedText": "這顆棋子不能動。",
+    "offTopicText": "這樣走，c4 主教還是會被吃掉。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": {
+              "piece": "B",
+              "to": "b5"
+            },
+            "feedback": "主教吃掉 b5 兵，不但安全，還賺了 1 分！",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "d5"
+            },
+            "feedback": "主教躲到 d5，沒有黑棋攻擊這一格。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "d3"
+            },
+            "feedback": "主教退到 d3，安全了。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "e2"
+            },
+            "feedback": "主教退到 e2，安全了。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "f1"
+            },
+            "feedback": "主教退到 f1，安全了。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "b3"
+            },
+            "feedback": "主教退到 b3，安全了。",
+            "next": null
+          },
+          {
+            "move": {
+              "piece": "B",
+              "to": "a2"
+            },
+            "feedback": "主教退到 a2，安全了。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "c4e6",
+            "text": "e6 被 f7 兵和 g4 主教攻擊，主教還是會被吃掉。",
+            "consequence": "f7e6"
+          },
+          {
+            "move": "c4f7",
+            "text": "吃兵還將軍，但國王會吃掉主教：你用 3 分換了 1 分。",
+            "consequence": "g8f7"
+          },
+          {
+            "move": "h2h3",
+            "text": "這步攻擊了 g4 主教，但 c4 主教還在被攻擊，黑方會先吃掉它。",
+            "consequence": "b5c4"
+          }
+        ]
+      }
+    }
+  }
+}

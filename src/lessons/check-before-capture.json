@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "check-before-capture",
+  "unit": "mistakes",
+  "order": 4,
+  "title": "吃子前先檢查",
+  "shortTitle": "吃子前檢查",
+  "intro": [
+    "看到可以吃的棋子先別急：吃完之後，對手能不能把你的棋子吃回來？",
+    "對手有時會故意放一顆有保護的棋子讓你吃，這就是陷阱。"
+  ],
+  "fen": "6k1/6pp/p7/1p3p2/8/3Q4/5PPP/6K1 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "d3 皇后可以吃 b5 兵，但 a6 兵在保護它。",
+      "arrows": [
+        [
+          "d3",
+          "b5"
+        ],
+        [
+          "a6",
+          "b5"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "如果皇后吃了 b5 兵，a6 兵就會吃掉皇后：你用 9 分換到 1 分。"
+    },
+    {
+      "move": null,
+      "text": "「保護」就是對手的其他棋子也攻擊那一格。吃之前，看看那一格還有沒有被對手攻擊。"
+    }
+  ],
+  "practice": {
+    "instruction": "d3 皇后可以吃兩個兵，其中一個是陷阱。吃掉安全的那一個。",
+    "movable": [
+      "d3"
+    ],
+    "restrictedText": "這一課只動皇后。",
+    "offTopicText": "這一步沒有吃到安全的兵。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "d3f5",
+            "feedback": "f5 兵沒有保護，皇后吃完也不會被吃回來。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "d3b5",
+            "text": "b5 兵有 a6 兵保護，吃了之後皇后會被吃掉：9 分換 1 分。",
+            "consequence": "a6b5"
+          }
+        ]
+      }
+    }
+  }
+}
