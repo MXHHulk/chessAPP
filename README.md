@@ -2,22 +2,29 @@
 
 給朋友的繁體中文西洋棋入門網站，只靠 GitHub Pages 運作，不需要後端。設計文件在 `docs/designs/chessacademy-v1-lessons.md`。
 
-> 目前在重構中（M0 清理階段）。課程頁和首頁會在 M1 換成新版本，本文件屆時會改寫。
+網站：https://mxhhulk.github.io/chessAPP/（作者審閱課程用的預覽頁：`#/preview`，首頁沒有連結）
 
 ## 目錄結構
 
 ```
 src/
-├── data/
-│   └── tutorials.js        # 舊版教學課程資料（M1 改成 src/lessons/*.json）
-├── components/
-│   └── ChessBoard.jsx      # 棋盤元件（包裝 react-chessboard）
-├── views/
-│   ├── HomeView.jsx        # 首頁
-│   └── TutorialsView.jsx   # 基礎課程頁
-└── App.jsx                 # 導覽列 + 頁面切換
+├── lessons/
+│   ├── *.json              # 每課一個檔案（撰寫規範見 docs/lesson-authoring.md）
+│   └── index.js            # 載入並排序課程
+├── lesson/
+│   ├── schema.js           # 課程 JSON 格式檢查
+│   ├── engine.js           # 課程引擎：判定走法、對手回應（不依賴 React）
+│   └── validate.js         # 走遍每條分支的課程驗證
+├── features/
+│   ├── home/               # 首頁
+│   ├── lesson/             # 課程頁：介紹、示範、練習、完成
+│   └── preview/            # #/preview 課程預覽頁
+├── progress/               # localStorage 進度（chessAPP:v1:progress）
+├── components/             # 棋盤、版面
+├── router.js               # hash 路由
+└── App.jsx
 scripts/
-└── validate-lessons.mjs    # 課程驗證（M0 是暫時版）
+└── validate-lessons.mjs    # CI 執行的課程驗證
 ```
 
 ## 常用指令
@@ -36,4 +43,4 @@ npm run build             # 產生 dist/
 
 棋子使用 react-chessboard 內建的 Cburnett 棋子，作者 Colin M.L. Burnett，取自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces)。
 
-授權條款：**待確認**（設計文件 Open Questions，M0 合併前由作者到 Wikimedia 確認後填寫）。
+授權條款：作者已在 Wikimedia Commons 確認可以使用，使用時須署名（見網站頁尾）。
