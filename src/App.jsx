@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Layout } from './components/Layout.jsx'
 import { HomePage } from './features/home/HomePage.jsx'
 import { LessonPage } from './features/lesson/LessonPage.jsx'
+import { PreviewPage } from './features/preview/PreviewPage.jsx'
 import { LOAD_ERRORS } from './lessons/index.js'
 import { navigate, useRoute } from './router.js'
 
@@ -9,7 +10,7 @@ export default function App() {
   const route = useRoute()
 
   useEffect(() => {
-    if (route.page === 'notFound' || route.page === 'preview') navigate('/', { replace: true })
+    if (route.page === 'notFound') navigate('/', { replace: true })
     window.scrollTo(0, 0)
   }, [route])
 
@@ -23,7 +24,7 @@ export default function App() {
           </ul>
         </div>
       )}
-      {route.page === 'lesson' ? <LessonPage id={route.id} /> : <HomePage />}
+      {route.page === 'lesson' ? <LessonPage id={route.id} /> : route.page === 'preview' ? <PreviewPage /> : <HomePage />}
     </Layout>
   )
 }
