@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import { playMove, selectableSquares, startPractice, targetsFrom } from '../../lesson/engine.js'
 import { ChessBoard } from '../../components/ChessBoard.jsx'
-import { BoardLayout, Button } from './BoardLayout.jsx'
-import { MessagePanel } from './MessagePanel.jsx'
-import { CAPTURE_TARGET, DIMMED, SELECTED, TARGET, lastMoveStyles } from './squareStyles.js'
+import { BoardLayout, Button } from '../../components/BoardLayout.jsx'
+import { MessagePanel } from '../../components/MessagePanel.jsx'
+import { CAPTURE_TARGET, DIMMED, SELECTED, TARGET, lastMoveStyles } from '../../components/squareStyles.js'
 
 const ANIMATION_MS = 300
 

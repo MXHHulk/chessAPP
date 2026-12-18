@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { demoFrames } from '../../lesson/engine.js'
 import { ChessBoard } from '../../components/ChessBoard.jsx'
-import { BoardLayout, Button } from './BoardLayout.jsx'
-import { MessagePanel } from './MessagePanel.jsx'
-import { lastMoveStyles } from './squareStyles.js'
+import { BoardLayout, Button } from '../../components/BoardLayout.jsx'
+import { MessagePanel } from '../../components/MessagePanel.jsx'
+import { lastMoveStyles } from '../../components/squareStyles.js'
 
 export function DemoPhase({ lesson, onDone }) {
   const frames = useMemo(() => demoFrames(lesson), [lesson])

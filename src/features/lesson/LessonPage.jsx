@@ -3,9 +3,9 @@ import { useProgress } from '../../progress/useProgress.js'
 import { getLesson, nextLesson } from '../../lessons/index.js'
 import { navigate } from '../../router.js'
 import { ChessBoard } from '../../components/ChessBoard.jsx'
-import { BoardLayout, Button } from './BoardLayout.jsx'
+import { BoardLayout, Button } from '../../components/BoardLayout.jsx'
 import { DemoPhase } from './DemoPhase.jsx'
-import { MessagePanel } from './MessagePanel.jsx'
+import { MessagePanel } from '../../components/MessagePanel.jsx'
 import { PracticePhase } from './PracticePhase.jsx'
 
 // 「仍然進入」只記在記憶體：之後在第二單元的課程之間切換不再提示，重新整理後會再提示一次。

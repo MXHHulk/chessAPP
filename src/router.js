@@ -4,6 +4,7 @@ export function parseHash(hash) {
   const h = hash ?? ''
   if (h === '' || h === '#' || h === '#/') return { page: 'home' }
   if (h === '#/preview') return { page: 'preview' }
+  if (h === '#/battle') return { page: 'battle' }
   const m = /^#\/lesson\/([a-z0-9-]+)$/.exec(h)
   if (m) return { page: 'lesson', id: m[1] }
   return { page: 'notFound' }

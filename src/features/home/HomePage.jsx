@@ -49,6 +49,16 @@ export function HomePage() {
           </ol>
         </section>
       ))}
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold text-slate-900">實戰練習</h2>
+        <a
+          href="#/battle"
+          className="flex flex-col gap-1 px-4 py-3 bg-white border border-slate-200 rounded-xl hover:border-emerald-400 sm:max-w-md"
+        >
+          <span className="font-medium">和電腦下一盤</span>
+          <span className="text-sm text-slate-500">三種程度的電腦，可以悔棋，也可以標出危險的棋子。</span>
+        </a>
+      </section>
     </div>
   )
 }
