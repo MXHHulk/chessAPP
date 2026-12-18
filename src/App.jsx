@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Layout } from './components/Layout.jsx'
+import { BattlePage } from './features/battle/BattlePage.jsx'
 import { HomePage } from './features/home/HomePage.jsx'
 import { LessonPage } from './features/lesson/LessonPage.jsx'
 import { PreviewPage } from './features/preview/PreviewPage.jsx'
@@ -24,7 +25,15 @@ export default function App() {
           </ul>
         </div>
       )}
-      {route.page === 'lesson' ? <LessonPage id={route.id} /> : route.page === 'preview' ? <PreviewPage /> : <HomePage />}
+      {route.page === 'lesson' ? (
+        <LessonPage id={route.id} />
+      ) : route.page === 'preview' ? (
+        <PreviewPage />
+      ) : route.page === 'battle' ? (
+        <BattlePage />
+      ) : (
+        <HomePage />
+      )}
     </Layout>
   )
 }
