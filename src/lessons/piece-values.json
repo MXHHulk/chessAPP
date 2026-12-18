@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "piece-values",
+  "unit": "mistakes",
+  "order": 1,
+  "title": "棋子的價值",
+  "shortTitle": "棋子價值",
+  "intro": [
+    "每種棋子的威力不同，可以用分數比較：兵 1 分、騎士 3 分、主教 3 分、城堡 5 分、皇后 9 分。",
+    "國王不算分：國王被將死就輸了，所以它比任何棋子都重要。"
+  ],
+  "fen": "7k/8/1p1r1p2/2n5/3PN3/Q7/8/6K1 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "兵 1 分、騎士 3 分、主教 3 分、城堡 5 分、皇后 9 分。"
+    },
+    {
+      "move": null,
+      "text": "e4 騎士可以吃 d6 城堡，也可以吃 f6 兵。兩個都沒有保護，吃哪一個比較划算？",
+      "arrows": [
+        [
+          "e4",
+          "d6"
+        ],
+        [
+          "e4",
+          "f6"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "吃有保護的棋子時，對手會吃回來。這時要比較：你付出的棋子，和你吃到的棋子，哪一個值得比較多？"
+    }
+  ],
+  "practice": {
+    "instruction": "先吃掉最值錢、又沒有保護的黑棋。",
+    "movable": [
+      "e4",
+      "a3",
+      "d4"
+    ],
+    "restrictedText": "這一課先不動國王。",
+    "offTopicText": "這不是最划算的選擇。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "e4d6",
+            "feedback": "吃掉 5 分的城堡！它沒有保護，黑方吃不回來。",
+            "reply": "h8g8",
+            "next": "knight"
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "e4f6",
+            "text": "f6 兵只值 1 分。d6 城堡值 5 分，兩個都沒有保護，吃城堡比較划算。"
+          },
+          {
+            "move": "d4c5",
+            "text": "這也是划算的吃法，但 d6 城堡值 5 分又沒有保護，先吃它賺更多。"
+          },
+          {
+            "move": "a3c5",
+            "text": "c5 騎士有 b6 兵保護：皇后吃完會被吃回去，9 分換 3 分，虧大了。",
+            "consequence": "b6c5"
+          }
+        ]
+      },
+      "knight": {
+        "prompt": "c5 騎士有 b6 兵保護。你可以用 d4 兵或 a3 皇后吃它，選划算的吃法。",
+        "accept": [
+          {
+            "move": "d4c5",
+            "feedback": "用 1 分的兵換 3 分的騎士！就算 b6 兵吃回來，你還是賺了 2 分。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "a3c5",
+            "text": "皇后值 9 分，吃 3 分的騎士後會被 b6 兵吃掉，虧了 6 分。",
+            "consequence": "b6c5"
+          }
+        ]
+      }
+    }
+  }
+}

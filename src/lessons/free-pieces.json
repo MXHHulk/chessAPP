@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "free-pieces",
+  "unit": "mistakes",
+  "order": 3,
+  "title": "不要白送棋子",
+  "shortTitle": "白送棋子",
+  "intro": [
+    "把棋子走到對手可以吃的格子，又沒有自己的棋子保護，就是白白送給對手。",
+    "走棋之前先看目標格：有沒有被對手的兵、騎士，或斜線、直線上的棋子攻擊？"
+  ],
+  "fen": "4kb2/5ppp/8/8/3p4/8/PPP5/1N2K3 w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "d4 兵攻擊 c3 和 e3。",
+      "arrows": [
+        [
+          "d4",
+          "c3"
+        ],
+        [
+          "d4",
+          "e3"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "f8 主教沿著斜線一路攻擊到 a3。斜線很長，最容易漏看。",
+      "arrows": [
+        [
+          "f8",
+          "a3"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "b1 騎士可以跳到 a3、c3 或 d2。在走之前，先看看哪一格會被吃掉。",
+      "arrows": [
+        [
+          "b1",
+          "a3"
+        ],
+        [
+          "b1",
+          "c3"
+        ],
+        [
+          "b1",
+          "d2"
+        ]
+      ]
+    }
+  ],
+  "practice": {
+    "instruction": "把 b1 騎士跳到一個不會被吃掉的格子。",
+    "movable": [
+      "b1"
+    ],
+    "restrictedText": "這一課只動 b1 騎士。",
+    "offTopicText": "這樣走，騎士會被白白吃掉。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "b1d2",
+            "feedback": "d2 沒有被任何黑棋攻擊，騎士安全了。",
+            "next": null
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "b1c3",
+            "text": "c3 被 d4 兵攻擊，騎士會被白白吃掉。",
+            "consequence": "d4c3"
+          },
+          {
+            "move": "b1a3",
+            "text": "a3 被 f8 主教沿著斜線攻擊，騎士會被白白吃掉。",
+            "consequence": "f8a3"
+          }
+        ]
+      }
+    }
+  }
+}

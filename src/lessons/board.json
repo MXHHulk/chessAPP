@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "board",
+  "unit": "rules",
+  "order": 1,
+  "title": "棋盤與座標",
+  "shortTitle": "棋盤",
+  "intro": [
+    "棋盤有 8 × 8 = 64 個格子。每一格都有自己的名字，學會之後，課程裡說「走到 e4」你就知道是哪一格。",
+    "直的一行叫「直行」，用字母 a 到 h 表示；橫的一列叫「橫列」，用數字 1 到 8 表示。"
+  ],
+  "fen": "7k/8/8/8/8/8/8/R6K w - - 0 1",
+  "playerColor": "w",
+  "demo": [
+    {
+      "move": null,
+      "text": "從白方看過去，直行由左到右是 a、b、c……h。",
+      "arrows": [
+        [
+          "a1",
+          "h1"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "橫列由下到上是 1、2、3……8。",
+      "arrows": [
+        [
+          "a1",
+          "a8"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "格子的名字是「字母 + 數字」：e4 就是 e 直行和第 4 橫列交會的格子。",
+      "arrows": [
+        [
+          "e1",
+          "e4"
+        ],
+        [
+          "a4",
+          "e4"
+        ]
+      ]
+    },
+    {
+      "move": null,
+      "text": "城堡現在在 a1：a 直行、第 1 橫列，也就是左下角。"
+    }
+  ],
+  "practice": {
+    "instruction": "把城堡走到 a5。",
+    "movable": [
+      "a1"
+    ],
+    "restrictedText": "這一課只用城堡。",
+    "offTopicText": "這樣走是合法的，但不是現在要學的。",
+    "start": "start",
+    "nodes": {
+      "start": {
+        "accept": [
+          {
+            "move": "a1a5",
+            "feedback": "對！a5 就是 a 直行的第 5 格。",
+            "reply": "h8g8",
+            "next": "e5"
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "a1e1",
+            "text": "這是 e1。字母代表直行，數字代表橫列：a5 要沿著 a 直行往上走。"
+          }
+        ]
+      },
+      "e5": {
+        "prompt": "現在走到 e5：e 直行和第 5 橫列交會的格子。",
+        "accept": [
+          {
+            "move": "a5e5",
+            "feedback": "對！這就是 e5。",
+            "reply": "g8h8",
+            "next": "e1"
+          }
+        ],
+        "offTopic": [
+          {
+            "move": "a5d5",
+            "text": "這是 d5，再往右一格才是 e 直行。"
+          }
+        ]
+      },
+      "e1": {
+        "prompt": "最後走到 e1。",
+        "accept": [
+          {
+            "move": "e5e1",
+            "feedback": "完成！你已經會看格子的名字了。",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}
